@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chore Chart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chore Chart</h1>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="members.html" class="nav-link">Members</a>
+        <a href="chores.html" class="nav-link">Chores</a>
+      </nav>
+    </header>
+
+    <section class="month-nav">
+      <button id="prev-month" class="month-btn">&larr; Previous</button>
+      <h2 id="current-month">January 2026</h2>
+      <button id="next-month" class="month-btn">Next &rarr;</button>
+    </section>
+
+    <section class="habit-tracker">
+      <div id="tracker-container">
+        <p class="loading">Loading tracker...</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="home.js"></script>
+</body>
+</html>

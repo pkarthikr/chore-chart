@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chore Chart - Chores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chore Chart</h1>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="members.html" class="nav-link">Members</a>
+        <a href="chores.html" class="nav-link active">Chores</a>
+      </nav>
+    </header>
+
+    <section class="add-chore">
+      <h2>Add Chore</h2>
+      <form id="add-chore-form">
+        <input
+          type="text"
+          id="chore-name"
+          placeholder="Enter chore name"
+          required
+          autocomplete="off"
+        >
+        <select id="assigned-to" required>
+          <option value="">Select member</option>
+        </select>
+        <button type="submit">Add Chore</button>
+      </form>
+    </section>
+
+    <section class="chores-list">
+      <h2>Chores</h2>
+      <div id="chores-container">
+        <p class="loading">Loading chores...</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="chores.js"></script>
+</body>
+</html>

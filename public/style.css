@@ -1,0 +1,525 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+header p {
+  color: #7f8c8d;
+}
+
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  text-decoration: none;
+  color: #3498db;
+  border: 2px solid #3498db;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  background-color: #3498db;
+  color: white;
+}
+
+.nav-link.active {
+  background-color: #3498db;
+  color: white;
+}
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.add-member form {
+  display: flex;
+  gap: 10px;
+}
+
+.add-member input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.add-member input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.add-member button {
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-member button:hover {
+  background-color: #2980b9;
+}
+
+.add-member button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.members-list .loading,
+.members-list .empty,
+.members-list .error {
+  text-align: center;
+  padding: 20px;
+  color: #7f8c8d;
+}
+
+.members-list .error {
+  color: #e74c3c;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.member-item:last-child {
+  margin-bottom: 0;
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-name {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.member-date {
+  font-size: 0.8rem;
+  color: #95a5a6;
+}
+
+.delete-btn {
+  padding: 6px 12px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+.delete-btn:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .add-member form,
+  .add-chore form {
+    flex-direction: column;
+  }
+
+  .add-member button,
+  .add-chore button {
+    width: 100%;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* Welcome section */
+.welcome {
+  text-align: center;
+}
+
+.welcome p {
+  color: #7f8c8d;
+  margin-bottom: 20px;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.quick-link-card {
+  display: block;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.quick-link-card:hover {
+  border-color: #3498db;
+  transform: translateY(-2px);
+}
+
+.quick-link-card h3 {
+  color: #2c3e50;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.quick-link-card p {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* Chores section */
+.add-chore form {
+  display: flex;
+  gap: 10px;
+}
+
+.add-chore input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.add-chore input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.add-chore select {
+  padding: 10px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: white;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.add-chore select:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.add-chore select:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.add-chore button {
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-chore button:hover {
+  background-color: #2980b9;
+}
+
+.add-chore button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.chores-list .loading,
+.chores-list .empty,
+.chores-list .error {
+  text-align: center;
+  padding: 20px;
+  color: #7f8c8d;
+}
+
+.chores-list .error {
+  color: #e74c3c;
+}
+
+.chore-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.chore-item:last-child {
+  margin-bottom: 0;
+}
+
+.chore-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.chore-name {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.chore-assigned {
+  font-size: 0.8rem;
+  color: #95a5a6;
+}
+
+/* Month Navigation */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+}
+
+.month-nav h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.month-btn {
+  padding: 8px 16px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.month-btn:hover {
+  background-color: #2980b9;
+}
+
+.month-btn:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+/* Habit Tracker */
+.habit-tracker {
+  overflow-x: auto;
+}
+
+.habit-tracker .loading,
+.habit-tracker .empty,
+.habit-tracker .error {
+  text-align: center;
+  padding: 40px 20px;
+  color: #7f8c8d;
+}
+
+.habit-tracker .empty a {
+  color: #3498db;
+}
+
+.habit-tracker .error {
+  color: #e74c3c;
+}
+
+.tracker-grid {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tracker-header,
+.tracker-row {
+  display: table-row;
+}
+
+.tracker-cell {
+  display: table-cell;
+  padding: 8px 4px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid #eee;
+}
+
+.tracker-cell.chore-label {
+  text-align: left;
+  padding-left: 10px;
+  padding-right: 15px;
+  white-space: nowrap;
+  font-weight: 500;
+  color: #2c3e50;
+  min-width: 120px;
+}
+
+.date-header {
+  font-size: 0.75rem;
+  color: #7f8c8d;
+  min-width: 36px;
+}
+
+.date-header .day-name {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.date-header .day-num {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #2c3e50;
+}
+
+.date-header.today {
+  background-color: #e8f4fc;
+  border-radius: 4px;
+}
+
+.date-header.today .day-num {
+  color: #3498db;
+}
+
+.date-header.future {
+  opacity: 0.5;
+}
+
+.member-section {
+  display: table-row;
+}
+
+.member-header {
+  display: table-cell;
+  padding: 12px 10px 8px;
+  font-weight: 600;
+  color: #3498db;
+  font-size: 0.9rem;
+  background-color: #f8f9fa;
+  border-top: 2px solid #e0e0e0;
+}
+
+.completion-cell {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.completion-cell:hover:not(.future) {
+  background-color: #f0f0f0;
+}
+
+.completion-cell.today {
+  background-color: #e8f4fc;
+}
+
+.completion-cell.future {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.completion-dot {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  background-color: white;
+  transition: all 0.15s;
+}
+
+.completion-dot.complete {
+  background-color: #27ae60;
+  border-color: #27ae60;
+}
+
+.completion-dot.disabled {
+  border-color: #eee;
+  background-color: #f9f9f9;
+}
+
+.completion-cell:hover:not(.future) .completion-dot:not(.complete) {
+  border-color: #3498db;
+}
+
+@media (max-width: 768px) {
+  .tracker-cell {
+    padding: 6px 2px;
+  }
+
+  .tracker-cell.chore-label {
+    min-width: 80px;
+    font-size: 0.85rem;
+  }
+
+  .date-header {
+    min-width: 28px;
+  }
+
+  .completion-dot {
+    width: 16px;
+    height: 16px;
+  }
+}

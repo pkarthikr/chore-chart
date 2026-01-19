@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chore Chart - Household Members</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chore Chart</h1>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="members.html" class="nav-link active">Members</a>
+        <a href="chores.html" class="nav-link">Chores</a>
+      </nav>
+    </header>
+
+    <section class="add-member">
+      <h2>Add Member</h2>
+      <form id="add-member-form">
+        <input
+          type="text"
+          id="member-name"
+          placeholder="Enter member name"
+          required
+          autocomplete="off"
+        >
+        <button type="submit">Add Member</button>
+      </form>
+    </section>
+
+    <section class="members-list">
+      <h2>Household Members</h2>
+      <div id="members-container">
+        <p class="loading">Loading members...</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="members.js"></script>
+</body>
+</html>
